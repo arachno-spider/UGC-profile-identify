@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import os
 import sys
 import MySQLdb
 from scrapy import signals
@@ -35,7 +36,7 @@ class youtubePipeline(object):
         del self.duplicates['userplaymoiveabout']
 	
     def process_item(self, item, spider):
-        mysql_engine = create_engine("mysql://root:1234@localhost:3306/youtube?charset=utf8&use_unicode=0",echo=True)
+        mysql_engine = create_engine(os.environ.get("MYSQL_URL", "mysql://root@localhost:3306") + "/youtube?charset=utf8&use_unicode=0", echo=True)
         #创建到数据库的连接,echo=True 表示用logging输出调试结果
         metadata = MetaData(mysql_engine) #跟踪表属性
 
